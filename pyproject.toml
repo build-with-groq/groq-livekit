@@ -1,0 +1,18 @@
+[project]
+name = "groq-livekit-voice-assistant"
+version = "0.1.0"
+description = "LiveKit + Groq Voice AI Assistant"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "livekit-agents[groq,silero,turn-detector]~=1.0",
+    "livekit-plugins-noise-cancellation~=0.2",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "isort",
+]
