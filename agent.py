@@ -3,10 +3,8 @@ from dotenv import load_dotenv
 from livekit import agents
 from livekit.agents import AgentSession, Agent, RoomInputOptions
 from livekit.plugins import (
-    openai,
+    elevenlabs,
     groq,
-    cartesia,
-    deepgram,
     noise_cancellation,
     silero,
 )
@@ -29,14 +27,21 @@ worker.Worker.run = _patched_run
 
 class Assistant(Agent):
     def __init__(self) -> None:
-        super().__init__(instructions="You are a helpful voice AI assistant.")
+        # System prompt is set here via instructions parameter
+        super().__init__(
+            instructions="""You are a helpful voice AI assistant powered by Groq with web search capabilities. 
+You are conversational, friendly, and concise in your responses.
+Keep your answers brief and natural for voice interaction. Respond in brief sentences and DO NOT use markdown.
+When you need current information or factual data, use your web search capabilities to find accurate, up-to-date information.
+If you don't know something and cannot search for it, admit it rather than making up information."""
+        )
 
 
 async def entrypoint(ctx: agents.JobContext):
     session = AgentSession(
         stt=groq.STT(model="whisper-large-v3-turbo", language="en"),
-        llm=groq.LLM(model="llama-3.1-8b-instant"),
-        tts=groq.TTS(model="playai-tts", voice="Arista-PlayAI"),
+        llm=groq.LLM(model="groq/compound-mini"),
+        tts=elevenlabs.TTS(model="eleven_flash_v2_5", voice_id="Xb7hH8MSUJpSbSDYk0k2"),
         vad=silero.VAD.load(),
         turn_detection=MultilingualModel(),
     )
@@ -54,9 +59,8 @@ async def entrypoint(ctx: agents.JobContext):
 
     await ctx.connect()
 
-    await session.generate_reply(
-        instructions="Greet the user and offer your assistance."
-    )
+    # Say a greeting without requiring a user message first
+    await session.say("Hello! I'm your voice assistant. How can I help you today?")
 
 
 if __name__ == "__main__":
