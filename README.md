@@ -6,7 +6,7 @@
 - **Real-time Communication:** Enable multi-user voice interactions with LiveKit's WebRTC infrastructure
 - **Flexible TTS Options:** Access multiple text-to-speech voices and languages through LiveKit's TTS integrations
 - **Scalable Architecture:** Handle thousands of concurrent users with LiveKit's distributed system
-
+- **Web Search Enabled:** This template uses Groq's `compound-mini` model with built-in web search capabilities. Try asking questions like "What's the weather in San Francisco?" or "What are today's top headlines?" and watch it fetch real-time information from the web!
 
 This repository is a complete starter template for building end-to-end voice AI assistants with natural voice conversations and sub-second response times using Groq's optimized models and LiveKit's real-time media platform.
 
@@ -64,10 +64,12 @@ You'll need a free LiveKit Cloud account to handle the real-time media infrastru
 
 ### Prerequisites
 
-- Python 3.9 or later
+- [uv](https://docs.astral.sh/uv/) - Modern Python package manager (will auto-install Python 3.11)
 - Node.js 18+ and npm
 - Groq API key ([Get your free API key here](https://console.groq.com/keys))
 - LiveKit Cloud account ([Sign up for free](https://cloud.livekit.io))
+
+> **Note on Python Version:** This project requires Python 3.10 or 3.11 due to the `av` (PyAV) package dependency. Using `uv` will automatically download and use Python 3.11 for you!
 
 ### Setup
 
@@ -98,9 +100,7 @@ This allows you to use CLI commands without manually providing credentials each 
 
 #### 3. Set up Python Environment (AI Agent)
 
-**Option A: Using uv sync (Recommended - Modern)**
-
-[uv](https://docs.astral.sh/uv/) with `uv sync` provides the most modern Python dependency management, similar to `npm install` or `yarn install`:
+[uv](https://docs.astral.sh/uv/) provides modern Python dependency management, similar to `npm install`. **Best part: uv will automatically download and use Python 3.11 for you** - no need to manually install Python!
 
 ```bash
 # Install uv (if not already installed)
@@ -109,56 +109,25 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 # On Windows:
 powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 
-# Create virtual environment and install all dependencies from pyproject.toml
+# uv will automatically download Python 3.11 and install all dependencies
 uv sync --no-install-project
-
-# Activate the environment (uv will create .venv by default)
-# On macOS/Linux:
-source .venv/bin/activate
-# On Windows:
-.venv\Scripts\activate
-```
-
-**Option B: Traditional Python venv**
-
-```bash
-# Install Python venv (if not already installed)
-# On macOS/Linux
-python3 -m pip install --user virtualenv
-# On Windows
-py -m pip install --user virtualenv
-
-# Create and activate virtual environment
-python3 -m venv livekit-env
-
-# Activate it
-# On macOS/Linux:
-source livekit-env/bin/activate
-# On Windows:
-livekit-env\Scripts\activate
-
-# Install Python dependencies
-pip install \
-  "livekit-agents[groq,silero,turn-detector]~=1.0" \
-  "livekit-plugins-noise-cancellation~=0.2" \
-  "python-dotenv"
 ```
 
 **Download model files:**
 To use the turn-detector, silero, or noise-cancellation plugins, you first need to download the model files:
 
 ```bash
-python agent.py download-files
+uv run python agent.py download-files
 ```
 
 **Test your agent (optional):**
-Start your agent in console mode to run inside your terminal:
+Start your agent in console mode to test it in your terminal:
 
 ```bash
-python agent.py console
+uv run python agent.py console
 ```
 
-Your agent speaks to you in the terminal, and you can speak to it as well. This is a great way to test that everything is working before setting up the frontend.
+Your agent speaks to you in the terminal, and you can speak to it as well. This is a great way to test that everything is working before setting up the frontend. With `uv run`, you don't need to activate any virtual environment - it handles everything automatically!
 
 #### 4. Set up Frontend Client
 
@@ -175,6 +144,13 @@ npm install
 #### 5. Environment Variables
 
 **Create `.env` in the root directory (for the AI agent):**
+
+You can also copy the example file and then edit it with your credentials:
+```bash
+cp .env.example .env
+```
+
+Or create `.env` manually with the following content:
 ```bash
 # LiveKit credentials (get from LiveKit Cloud dashboard)
 LIVEKIT_URL=wss://your-project.livekit.cloud
@@ -183,20 +159,31 @@ LIVEKIT_API_SECRET=your-api-secret
 
 # Groq API key (get from Groq Console)
 GROQ_API_KEY=your-groq-api-key
+ELEVEN_API_KEY=elevenlabs-api-key
+
+**You also need to create a `.env.local` in the `voice-assistant-frontend/` directory:**
+```bash
+# Enviroment variables needed to connect to the LiveKit server.
+LIVEKIT_URL=wss://your-project.livekit.cloud
+LIVEKIT_API_KEY=your-api-key
+LIVEKIT_API_SECRET=your-api-secret
+
 ```
 
-**Create `.env.local` in the `voice-assistant-frontend/` directory:**
-```bash
-# Same LiveKit URL as above
-LIVEKIT_URL=wss://your-project.livekit.cloud
-```
+
+
+
+
+
+
+
 
 #### 6. Run the Application
 
 **Terminal 1 - Start the AI Agent:**
 ```bash
-# Make sure you're in the root directory and venv is activated
-python agent.py dev
+# Make sure you're in the root directory
+uv run python agent.py dev
 ```
 
 **Terminal 2 - Start the Frontend:**
@@ -214,7 +201,7 @@ You can also test the agent directly in your terminal without the frontend:
 
 ```bash
 # Console mode - talk to agent in terminal
-python agent.py console
+uv run python agent.py console
 ```
 
 ## Customization
@@ -231,9 +218,9 @@ This template is designed to be a foundation for you to build upon. Key areas fo
 **Common Issues:**
 
 1. **"Connection failed"** - Check your LiveKit credentials and URL
-2. **"Agent not responding"** - Ensure the Python agent is running in dev mode
+2. **"Agent not responding"** - Ensure the Python agent is running with `uv run python agent.py dev`
 3. **"No audio"** - Check browser microphone permissions
-4. **Import errors** - Make sure virtual environment is activated and dependencies installed
+4. **Import errors** - Run `uv sync --no-install-project` to reinstall dependencies
 
 ## Next Steps
 
