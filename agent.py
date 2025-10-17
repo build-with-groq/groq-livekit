@@ -41,7 +41,7 @@ async def entrypoint(ctx: agents.JobContext):
     session = AgentSession(
         stt=groq.STT(model="whisper-large-v3-turbo", language="en"),
         llm=groq.LLM(model="groq/compound-mini"),
-        tts=elevenlabs.TTS(model="eleven_flash_v2_5", voice_id="Xb7hH8MSUJpSbSDYk0k2"),
+        tts=groq.TTS(model="playai-tts"),
         vad=silero.VAD.load(),
         turn_detection=MultilingualModel(),
     )
