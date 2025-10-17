@@ -56,7 +56,7 @@ You'll need a free LiveKit Cloud account to handle the real-time media infrastru
 **AI Pipeline:**
 - **Speech-to-Text:** Groq Whisper Large V3 Turbo
 - **Language Model:** Groq Llama 3.1 8B Instant  
-- **Text-to-Speech:** Groq PlayAI TTS
+- **Text-to-Speech:** Groq Elevenlabs TTS
 - **Voice Activity Detection:** Silero VAD
 - **Turn Detection:** Multilingual model
 
