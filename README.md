@@ -1,14 +1,14 @@
 # LiveKit + Groq Voice AI Assistant
 
-[LiveKit](https://livekit.io) complements Groq's high-performance speech recognition capabilities by providing text-to-speech and real-time communication features. This integration enables you to build end-to-end AI voice applications with:
+[LiveKit](https://livekit.io) complements Groq's fast AI inference with real-time communication features. This integration enables you to build end-to-end AI voice applications with:
 
-- **Complete Voice Pipeline:** Combine Groq's fast and accurate speech-to-text (STT) with LiveKit's text-to-speech (TTS) capabilities
+- **Complete Voice Pipeline:** Combine Groq's fast and accurate text, speech-to-text (STT), and text-to-speech (TTS) models with LiveKit's infrastructure
 - **Real-time Communication:** Enable multi-user voice interactions with LiveKit's WebRTC infrastructure
-- **Flexible TTS Options:** Access multiple text-to-speech voices and languages through LiveKit's TTS integrations
 - **Scalable Architecture:** Handle thousands of concurrent users with LiveKit's distributed system
 - **Web Search Enabled:** This template uses Groq's `compound-mini` model with built-in web search capabilities. Try asking questions like "What's the weather in San Francisco?" or "What are today's top headlines?" and watch it fetch real-time information from the web!
 
-This repository is a complete starter template for building end-to-end voice AI assistants with natural voice conversations and sub-second response times using Groq's optimized models and LiveKit's real-time media platform.
+This repository is a complete starter template for building end-to-end voice AI assistants with natural voice conversations and sub-second response times using models hosted on Groq and LiveKit's real-time media platform.
+
 
 ## Live Demo
 
@@ -39,7 +39,7 @@ You'll need a free LiveKit Cloud account to handle the real-time media infrastru
 3. Get your API credentials from the project settings
 
 **Key Features:**
-- **Sub-second response times** with Groq's optimized inference
+- **Sub-second response times** with Groq's inference
 - **Real-time voice streaming** via LiveKit's infrastructure  
 - **Production-ready** noise cancellation and turn detection
 - **Modern React UI** with real-time transcription display
@@ -68,6 +68,7 @@ You'll need a free LiveKit Cloud account to handle the real-time media infrastru
 - Node.js 18+ and npm
 - Groq API key ([Get your free API key here](https://console.groq.com/keys))
 - LiveKit Cloud account ([Sign up for free](https://cloud.livekit.io))
+- ElevenLabs API key ([Sign up for free](https://elevenlabs.io/))
 
 > **Note on Python Version:** This project requires Python 3.10 or 3.11 due to the `av` (PyAV) package dependency. Using `uv` will automatically download and use Python 3.11 for you!
 
